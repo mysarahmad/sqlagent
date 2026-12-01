@@ -1,0 +1,11 @@
+resources:
+  apps:
+    sql_agent_app:
+      name: ${var.app_name}
+      description: Chat front end for the text-to-SQL agent (FastAPI)
+      source_code_path: ../app
+      resources:
+        - name: serving-endpoint
+          serving_endpoint:
+            name: ${resources.model_serving_endpoints.sql_agent.name}
+            permission: CAN_QUERY
