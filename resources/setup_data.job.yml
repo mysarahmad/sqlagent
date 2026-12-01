@@ -1,0 +1,13 @@
+resources:
+  jobs:
+    setup_data:
+      name: sql-agent-setup-data
+      description: Creates the catalog, schema, sample tables and business glossary if they are missing
+      tasks:
+        - task_key: create_tables
+          notebook_task:
+            notebook_path: ../notebooks/00_setup_data_and_metadata.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              grant_to: ${var.sp_client_id}
