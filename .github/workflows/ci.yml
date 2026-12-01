@@ -21,3 +21,19 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q tests
+
+  validate-bundle:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install the Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Validate the bundle
+        run: databricks bundle validate -t de
