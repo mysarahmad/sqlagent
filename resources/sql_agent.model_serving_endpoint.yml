@@ -1,0 +1,23 @@
+resources:
+  model_serving_endpoints:
+    sql_agent:
+      name: sql-agent-bundle-${bundle.target}
+      config:
+        served_entities:
+          - name: sql-agent
+            entity_name: ${var.catalog}.${var.schema}.sql_agent
+            entity_version: ${var.model_version}
+            workload_size: Small
+            scale_to_zero_enabled: true
+            environment_vars:
+              DATABRICKS_HOST: ${workspace.host}
+              DATABRICKS_CLIENT_ID: ${var.sp_client_id}
+              DATABRICKS_CLIENT_SECRET: "{{secrets/${var.secret_scope}/${var.secret_key}}}"
+              SQL_WAREHOUSE_ID: ${var.warehouse_id}
+              UC_CATALOG: ${var.catalog}
+              UC_SCHEMA: ${var.schema}
+              LLM_MODEL: ${var.llm_model}
+        traffic_config:
+          routes:
+            - served_model_name: sql-agent
+              traffic_percentage: 100

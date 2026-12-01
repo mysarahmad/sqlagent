@@ -21,7 +21,7 @@ variables:
   secret_scope:
     default: mlops
   secret_key:
-    default: mlopssp-oauth-secret
+    default: agent-sp-oauth-secret
   llm_model:
     default: system.ai.gpt-oss-120b
   model_version:
