@@ -1,0 +1,45 @@
+bundle:
+  name: sql-agent
+
+variables:
+  catalog:
+    description: Unity Catalog catalog (notebook 00 creates it if missing)
+    default: mlops
+  schema:
+    description: Schema that holds the sample tables and the registered model
+    default: sql_agent_dev
+  warehouse_id:
+    description: SQL warehouse the agent runs its queries on
+    lookup:
+      warehouse: "Serverless Starter Warehouse"
+  sp_client_id:
+    description: Application (client) ID of the service principal the agent runs as (not a secret)
+    default: d91a2e58-5aa2-4bcc-bc27-b6c4693763a2
+  secret_scope:
+    default: mlops
+  secret_key:
+    default: mlopssp-oauth-secret
+  llm_model:
+    default: system.ai.gpt-oss-120b
+  model_version:
+    description: Registered model version the endpoint serves
+    default: "1"
+  app_name:
+    description: "App name: lowercase letters, digits, hyphens, max 30 characters"
+    default: sql-agent-${workspace.current_user.domain_friendly_name}
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://dbc-c923c3ec-b73f.cloud.databricks.com
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-c923c3ec-b73f.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      schema: sql_agent_prod
+      app_name: sql-agent
