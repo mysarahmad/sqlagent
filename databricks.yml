@@ -35,5 +35,3 @@ targets:
   dev:
     default: true
     mode: development
-    workspace:
-      host: https://dbc-abcc3517-5243.cloud.databricks.com
