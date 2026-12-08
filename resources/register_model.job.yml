@@ -1,0 +1,15 @@
+resources:
+  jobs:
+    register_model:
+      name: sql-agent-register-model
+      description: Logs the SQL agent with MLflow and registers a new version in Unity Catalog
+      tasks:
+        - task_key: register
+          notebook_task:
+            notebook_path: ../notebooks/01_register_model.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              warehouse_id: ${var.warehouse_id}
+              llm_model: ${var.llm_model}
+              agent_file: ${workspace.file_path}/src/sql_agent.py
