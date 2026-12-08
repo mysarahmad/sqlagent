@@ -27,3 +27,7 @@ jobs:
 
       - name: Deploy the bundle
         run: databricks bundle deploy -t dev
+
+      # Stage 1b: create the catalog, schema and tables (safe to re-run)
+      - name: Run setup_data job
+        run: databricks bundle run setup_data -t dev
