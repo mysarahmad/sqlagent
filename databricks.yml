@@ -17,7 +17,7 @@ variables:
       warehouse: "Serverless Starter Warehouse"   # change to your warehouse name, or replace with an explicit ID
   sp_client_id:
     description: Application (client) ID of the service principal the agent runs as (not a secret)
-    default: d91a2e58-5aa2-4bcc-bc27-b6c4693763a2
+    default: 06f3ac8c-5532-4d4a-8629-4b92a82f4c8f
   secret_scope:
     default: mlops
   secret_key:
@@ -36,22 +36,4 @@ targets:
     default: true
     mode: development
     workspace:
-      host: https://dbc-c923c3ec-b73f.cloud.databricks.com
-
-  prod:
-    mode: production
-    workspace:
-      host: https://dbc-c923c3ec-b73f.cloud.databricks.com
-      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
-    variables:
-      schema: sql_agent_prod
-      app_name: sql-agent
-
-  staging:
-    mode: production
-    workspace:
-      host: https://dbc-c923c3ec-b73f.cloud.databricks.com
-      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
-    variables:
-      schema: sql_agent_staging
-      app_name: sql-agent-stg
+      host: https://dbc-abcc3517-5243.cloud.databricks.com
