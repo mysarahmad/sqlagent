@@ -31,3 +31,6 @@ jobs:
       # Stage 1b: create the catalog, schema and tables (safe to re-run)
       - name: Run setup_data job
         run: databricks bundle run setup_data -t dev
+
+      - name: Run register_model job
+        run: databricks bundle run register_model -t dev
